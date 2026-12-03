@@ -1,4 +1,4 @@
--- {"id":771100201,"ver":"1.0.0","libVer":"1.0.0","author":"wael-reader-build"}
+-- {"id":771100201,"ver":"1.0.2","libVer":"1.0.0","author":"wael-reader-build"}
 -- Deutsche Klassiker (gemeinfrei) von Project Gutenberg. Nur gemeinfreie Texte.
 
 local baseURL = "https://www.gutenberg.org"
@@ -19,6 +19,17 @@ local CATALOG = {
 	{ "2407", "Die Leiden des jungen Werther (Band 1)", "Johann Wolfgang von Goethe", "C1", "Briefroman" },
 	{ "2320", "Faust: Der Tragödie erster Teil", "Johann Wolfgang von Goethe", "C1", "Drama" },
 	{ "7205", "Also sprach Zarathustra", "Friedrich Nietzsche", "C2", "Philosophische Dichtung" },
+	-- Alte deutsche Uebersetzungen gemeinfreier Weltliteratur (laut Project Gutenberg gemeinfrei)
+	{ "14221", "Aladdin und die Wunderlampe (Ludwig Fulda)", "Tausendundeine Nacht", "B1", "Uebersetzung, Maerchen" },
+	{ "19778", "Alice's Abenteuer im Wunderland (Uebersetzung)", "Lewis Carroll", "B2", "Uebersetzung aus dem Englischen" },
+	{ "60344", "Robinson Crusoe's Reisen (Uebersetzung)", "Daniel Defoe", "B2", "Uebersetzung aus dem Englischen" },
+	{ "50887", "Ligeia und andere Novellen (Uebersetzung)", "Edgar Allan Poe", "C1", "Uebersetzung aus dem Englischen" },
+	{ "44238", "Das Bildnis des Dorian Gray (Uebersetzung)", "Oscar Wilde", "C1", "Uebersetzung aus dem Englischen" },
+	{ "7276", "Hamlet, Prinz von Daennemark (Uebersetzung)", "William Shakespeare", "C1", "Drama in deutscher Uebersetzung" },
+	{ "53731", "Der persische Orden und andere Grotesken (Uebersetzung)", "Anton Tschechow", "C1", "Uebersetzung aus dem Russischen" },
+	{ "58238", "Raskolnikoff (Schuld und Suehne, Uebersetzung)", "Fjodor Dostojewski", "C1", "Uebersetzung aus dem Russischen" },
+	{ "44956", "Anna Karenina, 1. Band (Uebersetzung)", "Leo Tolstoi", "C1", "Uebersetzung aus dem Russischen" },
+	{ "44957", "Anna Karenina, 2. Band (Uebersetzung)", "Leo Tolstoi", "C1", "Uebersetzung aus dem Russischen" },
 }
 
 local LEVEL_FILTER = 2
@@ -88,11 +99,51 @@ local function parseNovel(id)
 	}
 end
 
+local function esc(t)
+	t = t:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
+	return t
+end
+
+local function textToHtml(raw)
+	raw = raw:gsub("\r\n", "\n"):gsub("^\239\187\191", "")
+	local startPos = raw:find("%*%*%* ?START OF[^\n]*\n")
+	if startPos then
+		local _, e = raw:find("%*%*%* ?START OF[^\n]*\n", startPos)
+		raw = raw:sub(e + 1)
+	end
+	local endPos = raw:find("%*%*%* ?END OF")
+	if endPos then raw = raw:sub(1, endPos - 1) end
+	local out = {}
+	for para in (raw .. "\n\n"):gmatch("(.-)\n%s*\n") do
+		para = para:gsub("^%s+", ""):gsub("%s+$", "")
+		if #para > 0 then
+			out[#out + 1] = "<p>" .. esc(para):gsub("\n", " ") .. "</p>"
+		end
+	end
+	return table.concat(out, "\n")
+end
+
+local function fetchText(url)
+	local res = Request(GET(url))
+	return res:body():string()
+end
+
 local function getPassage(id)
+	local urls = {
+		baseURL .. "/cache/epub/" .. id .. "/pg" .. id .. ".txt",
+		baseURL .. "/ebooks/" .. id .. ".txt.utf-8",
+		baseURL .. "/files/" .. id .. "/" .. id .. "-0.txt",
+	}
+	for _, u in ipairs(urls) do
+		local ok, raw = pcall(fetchText, u)
+		if ok and raw and #raw > 500 and not raw:find("<html", 1, true) then
+			return textToHtml(raw)
+		end
+	end
+	-- last resort: the HTML edition
 	local doc = GETDocument(bookURL(id))
 	local body = doc:selectFirst("body")
-	pcall(function() body:select("#pg-header, #pg-footer, section.pg-boilerplate, .pgheader, .pgfooter"):remove() end)
-	pcall(function() body:select("script, style"):remove() end)
+	pcall(function() body:select("#pg-header, #pg-footer, section.pg-boilerplate, script, style, img"):remove() end)
 	return pageOfElem(body, true)
 end
 

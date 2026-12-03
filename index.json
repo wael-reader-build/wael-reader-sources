@@ -1,27 +1,60 @@
 {
-  "authors": [
-    {
-      "id": 771100200,
-      "name": "wael-reader-build",
-      "desc": "Klassiker",
-      "imageURL": "",
-      "website": ""
-    }
-  ],
-  "js": [],
-  "libraries": [],
-  "scripts": [
-    {
-      "id": 771100201,
-      "name": "Deutsche Klassiker",
-      "fileName": "Klassiker",
-      "imageURL": "https://www.gutenberg.org/gutenberg/favicon.ico",
-      "lang": "de",
-      "ver": "1.0.0",
-      "libVer": "1.0.0",
-      "md5": "68dedd5f5ea9eadd017f83e1450eb0a707f5fc24e3aab86a274c5f1632f6ec0b",
-      "type": "LuaScript"
-    }
-  ],
-  "styles": []
+ "authors": [
+  {
+   "id": 771100200,
+   "name": "wael-reader-build",
+   "desc": "Klassiker",
+   "imageURL": "",
+   "website": ""
+  }
+ ],
+ "js": [],
+ "libraries": [],
+ "scripts": [
+  {
+   "id": 771100201,
+   "name": "Deutsche Klassiker",
+   "fileName": "Klassiker",
+   "imageURL": "https://www.gutenberg.org/gutenberg/favicon.ico",
+   "lang": "de",
+   "ver": "1.0.2",
+   "libVer": "1.0.0",
+   "md5": "3f061f2433f0002ed434c8a238e5bd930f8cd784db14be69d0294408fa818e94",
+   "type": "LuaScript"
+  },
+  {
+   "id": 771100202,
+   "name": "MiniKlexikon",
+   "fileName": "MiniKlexikon",
+   "imageURL": "",
+   "lang": "de",
+   "ver": "1.0.1",
+   "libVer": "1.0.0",
+   "md5": "9e6f420f91fff4059c415aae01707a2d7455e0d93f989cdb39501d43c2e29fc3",
+   "type": "LuaScript"
+  },
+  {
+   "id": 771100203,
+   "name": "Klexikon",
+   "fileName": "Klexikon",
+   "imageURL": "",
+   "lang": "de",
+   "ver": "1.0.1",
+   "libVer": "1.0.0",
+   "md5": "91dc28d1727fb16697a5696df2d0b16c89c77e6f39608f0d60bc4470e7416450",
+   "type": "LuaScript"
+  },
+  {
+   "id": 771100204,
+   "name": "Wikisource",
+   "fileName": "Wikisource",
+   "imageURL": "",
+   "lang": "de",
+   "ver": "1.0.1",
+   "libVer": "1.0.0",
+   "md5": "54a3838c411886a8ca00b5360ff554f7ad4621ef8ae529515f053254a26139ab",
+   "type": "LuaScript"
+  }
+ ],
+ "styles": []
 }
