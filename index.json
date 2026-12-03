@@ -1,0 +1,27 @@
+{
+  "authors": [
+    {
+      "id": 771100200,
+      "name": "wael-reader-build",
+      "desc": "Klassiker",
+      "imageURL": "",
+      "website": ""
+    }
+  ],
+  "js": [],
+  "libraries": [],
+  "scripts": [
+    {
+      "id": 771100201,
+      "name": "Deutsche Klassiker",
+      "fileName": "Klassiker",
+      "imageURL": "https://www.gutenberg.org/gutenberg/favicon.ico",
+      "lang": "de",
+      "ver": "1.0.0",
+      "libVer": "1.0.0",
+      "md5": "68dedd5f5ea9eadd017f83e1450eb0a707f5fc24e3aab86a274c5f1632f6ec0b",
+      "type": "LuaScript"
+    }
+  ],
+  "styles": []
+}
